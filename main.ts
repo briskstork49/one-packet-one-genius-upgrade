@@ -8,8 +8,11 @@ if (line !== line.trim()) {
   throw new Error("Entry must not have leading or trailing whitespace");
 }
 
+// This competition caps the entry at 180 characters; enforce that gate here.
 if (line.length < 1 || line.length > 180) {
-  throw new Error(`Entry must be 1-180 characters, got ${line.length}`);
+  throw new Error(
+    `Entry must be 1-180 characters for this competition, got ${line.length}`,
+  );
 }
 
 if (line.includes("\n")) {
